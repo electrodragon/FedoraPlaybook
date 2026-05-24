@@ -1,0 +1,3504 @@
+[
+  {
+    "id": "fedora-after-install-process-0",
+    "badge": "Note",
+    "title": "Fedora After Install process:",
+    "items": [
+      {
+        "type": "text",
+        "content": "1st Step: Speed Up DNF"
+      },
+      {
+        "type": "comment",
+        "content": "Edit the DNF configuration file"
+      },
+      {
+        "type": "command",
+        "command": "sudo nano /etc/dnf/dnf.conf"
+      },
+      {
+        "type": "comment",
+        "content": "Add the following lines to the file, then save"
+      },
+      {
+        "type": "editor",
+        "filename": "/etc/dnf/dnf.conf",
+        "content": "fastestmirror=True\nmax_parallel_downloads=10"
+      },
+      {
+        "type": "comment",
+        "content": "Apply the changes and upgrade your system"
+      },
+      {
+        "type": "command",
+        "command": "sudo dnf upgrade --refresh"
+      },
+      {
+        "type": "comment",
+        "content": "Reboot once complete"
+      }
+    ]
+  },
+  {
+    "id": "step-2-installing-x11-1",
+    "badge": "Step 2",
+    "title": "Installing x11",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install plasma-workspace-x11"
+      },
+      {
+        "type": "command",
+        "command": "sudo dnf install xorg-x11-server-Xorg xorg-x11-xauth xorg-x11-utils xorg-x11-xinit"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Verify plasma x11 is installed by listing the following directory"
+          },
+          {
+            "type": "command",
+            "command": "ls /usr/share/xsessions/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "If a 'plasma.desktop' file is present, it is installed."
+          },
+          {
+            "type": "comment",
+            "content": "Log out and log in via X11 — or reboot to be safe."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Verify which session is running"
+          },
+          {
+            "type": "command",
+            "command": "echo $XDG_SESSION_TYPE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-3-install-stress-tools-to-check-perephrals-performance-2",
+    "badge": "Step 3",
+    "title": "Install Stress Tools — Check Peripherals Performance",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install stress stress-ng mesa-demos glmark2"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Put heavy workload on system for 5 minutes, on every thing. (Optional)"
+          },
+          {
+            "type": "command",
+            "command": "sudo stress-ng --cpu 8 --io 4 --vm 4 --vm-bytes 1G --hdd 2 --timeout 5m --metrics-brief"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-3-system-details-3",
+    "badge": "Step 3",
+    "title": "System Details",
+    "items": [
+      {
+        "type": "comment",
+        "content": "Install inxi for checking system details"
+      },
+      {
+        "type": "command",
+        "command": "sudo dnf install inxi"
+      },
+      {
+        "type": "comment",
+        "content": "Check system details using inxi"
+      },
+      {
+        "type": "command",
+        "command": "inxi -FGz"
+      }
+    ]
+  },
+  {
+    "id": "step-4-install-chrome-4",
+    "badge": "Step 4",
+    "title": "Install Chrome",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download the Chrome RPM package from the official site"
+          },
+          {
+            "type": "comment",
+            "content": "https://www.google.com/chrome/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install the downloaded RPM"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install ./<chrome-rpm-package>.rpm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-5-install-vs-code-5",
+    "badge": "Step 5",
+    "title": "Install VS code",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download the VS Code RPM package from the official site"
+          },
+          {
+            "type": "comment",
+            "content": "https://code.visualstudio.com/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install the downloaded RPM"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install ./<vscode-rpm-package>.rpm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-6-install-tigervnc-6",
+    "badge": "Step 6",
+    "title": "Install TigerVNC",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install tigervnc tigervnc-server"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Create a VNC password"
+          },
+          {
+            "type": "command",
+            "command": "vncpasswd"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Find your IP address"
+          },
+          {
+            "type": "command",
+            "command": "ip a | grep inet\\"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Start a current-session VNC server (shares your running desktop)"
+          },
+          {
+            "type": "comment",
+            "content": "Use the correct path to your VNC password file"
+          },
+          {
+            "type": "command",
+            "command": "x0vncserver -rfbauth ~/.vnc/passwd"
+          },
+          {
+            "type": "comment",
+            "content": "Or if your password is at the TigervNC config location"
+          },
+          {
+            "type": "command",
+            "command": "x0vncserver -rfbauth ~/.config/tigervnc/passwd"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Connect from another client"
+          },
+          {
+            "type": "command",
+            "command": "vncviewer <server-ip>"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Setup a headless VNC session for the current user"
+          },
+          {
+            "type": "command",
+            "command": "touch ~/.config/tigervnc/xstartup"
+          },
+          {
+            "type": "command",
+            "command": "chmod +x ~/.config/tigervnc/xstartup"
+          },
+          {
+            "type": "command",
+            "command": "touch ~/.config/tigervnc/config"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Create and edit the xstartup file with the following content"
+      },
+      {
+        "type": "command",
+        "command": "nano ~/.config/tigervnc/xstartup"
+      },
+      {
+        "type": "editor",
+        "filename": "~/.config/tigervnc/xstartup",
+        "content": "#!/bin/bash\nunset SESSION_MANAGER\nunset DBUS_SESSION_BUS_ADDRESS\n\nexport XKL_XMODMAP_DISABLE=1\nexport QT_X11_NO_MITSHM=1\n\n# Start DBus session\nif [ -z \"$DBUS_SESSION_BUS_ADDRESS\" ]; then\n    eval $(dbus-launch --sh-syntax --exit-with-session)\nfi\n\n# Start KDE Plasma\nexec startkde"
+      },
+      {
+        "type": "comment",
+        "content": "Create and edit the config file with the following content"
+      },
+      {
+        "type": "command",
+        "command": "nano ~/.config/tigervnc/config"
+      },
+      {
+        "type": "editor",
+        "filename": "~/.config/tigervnc/config",
+        "content": "#session=plasma\ngeometry=1600x900\ndepth=24\ndpi=96\nalwaysshared"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Edit the file and add your username in it."
+          },
+          {
+            "type": "command",
+            "command": "sudo vim /etc/tigervnc/vncserver.users"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now 'Logout' your graphical session."
+          },
+          {
+            "type": "comment",
+            "content": "Enter 'Recovery Terminal' or login via 'SSH' if you have enabled it."
+          },
+          {
+            "type": "comment",
+            "content": "Run the following to start the vncserver"
+          },
+          {
+            "type": "command",
+            "command": "sudo systemctl start vncserver@:1"
+          },
+          {
+            "type": "comment",
+            "content": "Replace :1 with :2 or :3, whatever number you placed in `vncserver.users` file"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "To Connect to the server"
+          },
+          {
+            "type": "command",
+            "command": "vncviewer ip:590<vnc host user id>"
+          },
+          {
+            "type": "comment",
+            "content": "e.g"
+          },
+          {
+            "type": "command",
+            "command": "vncviewer 192.168.1.20:5901"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Note: To login into a user session, we have to keep ourselves logout."
+      }
+    ]
+  },
+  {
+    "id": "step-7-install-android-studio-7",
+    "badge": "Step 7",
+    "title": "Install Android Studio",
+    "items": [
+      {
+        "type": "text",
+        "content": "Open Terminal."
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Navigate to /opt"
+          },
+          {
+            "type": "command",
+            "command": "cd /opt"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Move the Android Studio tarball to /opt"
+          },
+          {
+            "type": "command",
+            "command": "sudo mv ~/Downloads/android-studio-*.tar.gz ./"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Extract the tarball"
+          },
+          {
+            "type": "command",
+            "command": "sudo tar -xzf android-studio-*-linux.tar.gz"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Remove the tarball to save space"
+          },
+          {
+            "type": "command",
+            "command": "sudo rm android-studio-*-linux.tar.gz"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Launch Android Studio"
+          },
+          {
+            "type": "command",
+            "command": "cd android-studio/bin && ./studio"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "After launching, set a custom SDK location"
+          },
+          {
+            "type": "comment",
+            "content": "Create the SDK directory first"
+          },
+          {
+            "type": "command",
+            "command": "mkdir -p ~/.sdks/Android/Sdk"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Then point Android Studio to ~/.sdks/Android/Sdk as the SDK location"
+          },
+          {
+            "type": "comment",
+            "content": "Keep the default settings otherwise."
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Create a desktop icon for the current user from Studio's Tools menu"
+      },
+      {
+        "type": "comment",
+        "content": "Restart the system once done"
+      }
+    ]
+  },
+  {
+    "id": "step-9-install-adb-8",
+    "badge": "Step 9",
+    "title": "Install ADB",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install adb pkg"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install android-tools"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-10-install-gparted-9",
+    "badge": "Step 10",
+    "title": "Install gparted",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install gparted"
+      }
+    ]
+  },
+  {
+    "id": "step-11-install-gnome-disks-utilty-10",
+    "badge": "Step 11",
+    "title": "Install Gnome Disk Utility",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install gnome-disk-utility"
+      }
+    ]
+  },
+  {
+    "id": "step-12-install-mpv-media-player-11",
+    "badge": "Step 12",
+    "title": "Install MPV Media Player",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install mpv"
+      }
+    ]
+  },
+  {
+    "id": "step-13-install-db-browser-for-sqlite-12",
+    "badge": "Step 13",
+    "title": "Install DB Browser for Sqlite",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install sqlitebrowser"
+      }
+    ]
+  },
+  {
+    "id": "step-14-install-git-13",
+    "badge": "Step 14",
+    "title": "Install Git",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install git"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Configure Git [https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent]"
+          },
+          {
+            "type": "comment",
+            "content": "Run following"
+          },
+          {
+            "type": "command",
+            "command": "ssh-keygen -t ed25519 -C \"your_email@example.com\""
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Start SSH Agent in the background"
+          },
+          {
+            "type": "command",
+            "command": "eval \"$(ssh-agent -s)\""
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Add SSH Private Key to SSH Agent"
+          },
+          {
+            "type": "command",
+            "command": "ssh-add ~/.ssh/id_ed25519"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Preview Your Public Key, And [Copy] it"
+          },
+          {
+            "type": "command",
+            "command": "cat ~/.ssh/id_ed25519.pub"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Open Your GitHub account in your browser"
+          },
+          {
+            "type": "comment",
+            "content": "Navigate to 'Settings' -> 'SSH and GPG Keys'"
+          },
+          {
+            "type": "comment",
+            "content": "Delete unused ones, and create the new key"
+          },
+          {
+            "type": "comment",
+            "content": "Paste the code there, done"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now Configure some Git configuration"
+          },
+          {
+            "type": "command",
+            "command": "git config --global user.name \"Your Name\""
+          },
+          {
+            "type": "command",
+            "command": "git config --global user.email \"your_email@example.com\""
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Set 'main' branch as default instead of 'master'"
+          },
+          {
+            "type": "command",
+            "command": "git config --global init.defaultBranch main"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Set Git Core Editor nano"
+          },
+          {
+            "type": "command",
+            "command": "git config --global core.editor \"nano\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-15-install-vim-14",
+    "badge": "Step 15",
+    "title": "Install VIM",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install vim"
+      }
+    ]
+  },
+  {
+    "id": "step-16-install-gimp-15",
+    "badge": "Step 16",
+    "title": "Install gimp",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install gimp"
+      }
+    ]
+  },
+  {
+    "id": "step-17-install-feh-16",
+    "badge": "Step 17",
+    "title": "Install feh",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install feh"
+      }
+    ]
+  },
+  {
+    "id": "step-18-install-obs-studio-17",
+    "badge": "Step 18",
+    "title": "Install obs studio",
+    "items": [
+      {
+        "type": "command",
+        "command": "sudo dnf install obs-studio"
+      }
+    ]
+  },
+  {
+    "id": "step-19-install-anydesk-18",
+    "badge": "Step 19",
+    "title": "Install anydesk",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download the AnyDesk RPM package from the official site"
+          },
+          {
+            "type": "comment",
+            "content": "https://anydesk.com/en/downloads/linux"
+          },
+          {
+            "type": "comment",
+            "content": "Install the downloaded RPM"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install ./<anydesk-rpm-package>.rpm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-20-install-teamviewer-19",
+    "badge": "Step 20",
+    "title": "Install teamviewer",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download the TeamViewer RPM package from the official site"
+          },
+          {
+            "type": "comment",
+            "content": "https://www.teamviewer.com/en/download/linux/"
+          },
+          {
+            "type": "comment",
+            "content": "Install the downloaded RPM"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install ./<teamviewer-rpm-package>.rpm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-21-install-postman-20",
+    "badge": "Step 21",
+    "title": "Install Postman",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download the Postman tarball from the official site for your architecture"
+          },
+          {
+            "type": "comment",
+            "content": "https://www.postman.com/downloads/"
+          },
+          {
+            "type": "comment",
+            "content": "Note: It will typically be x86_64"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Move the downloaded tarball to /opt"
+          },
+          {
+            "type": "command",
+            "command": "sudo mv ~/Downloads/Postman-linux-x64-*.tar.gz /opt/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Change to /opt"
+          },
+          {
+            "type": "command",
+            "command": "cd /opt"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Extract the Postman tarball"
+          },
+          {
+            "type": "command",
+            "command": "sudo tar -xzf Postman-linux-x64-*.tar.gz"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Note: If the file doesn't extract, try without the z flag"
+          },
+          {
+            "type": "command",
+            "command": "sudo tar -xf Postman-linux-x64-*.tar.gz"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Remove the tarball"
+          },
+          {
+            "type": "command",
+            "command": "sudo rm Postman-linux-x64-*.tar.gz"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Verify the directory exists"
+          },
+          {
+            "type": "command",
+            "command": "ls -d /opt/Postman"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now create a desktop entry for Postman"
+          },
+          {
+            "type": "command",
+            "command": "cd /usr/share/applications"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Create the .desktop file"
+          },
+          {
+            "type": "command",
+            "command": "sudo touch postman.desktop"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Edit it with your favourite editor (nano, vim, kate)"
+          },
+          {
+            "type": "command",
+            "command": "sudo vim postman.desktop"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Paste the following content into the file"
+      },
+      {
+        "type": "editor",
+        "filename": "/usr/share/applications/postman.desktop",
+        "content": "[Desktop Entry]\nName=Postman\nExec=/opt/Postman/Postman\nIcon=/opt/Postman/app/icons/icon_128x128.png\nType=Application\nCategories=Development;API;Utility;\nTerminal=false\nStartupNotify=true"
+      },
+      {
+        "type": "comment",
+        "content": "Save the file — Postman will now appear in your app launcher."
+      }
+    ]
+  },
+  {
+    "id": "step-22-install-audacity-for-audio-editing-21",
+    "badge": "Step 22",
+    "title": "Install audacity for audio editing",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install audacity"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-23-install-kdenlive-22",
+    "badge": "Step 23",
+    "title": "Install Kdenlive",
+    "items": [
+      {
+        "type": "comment",
+        "content": "Download the [AppImage] file from kdenlive official site."
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Create a new Directory in /opt"
+          },
+          {
+            "type": "command",
+            "command": "sudo mkdir -p /opt/kdenlive"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Move the kdenlive [AppImage] file to that dir."
+          },
+          {
+            "type": "command",
+            "command": "sudo mv ~/Downloads/<kdenlive Appimage file> /opt/kdenlive/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Give the kdenlive Execute Permission"
+          },
+          {
+            "type": "command",
+            "command": "sudo chmod +x <kdenlive Appimage file>"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now search for kdenlive icon in your browser,"
+          },
+          {
+            "type": "comment",
+            "content": "download it, and also paste it in the /opt/kdenlive/icon.png"
+          },
+          {
+            "type": "comment",
+            "content": "Try if following works, if not do that on you own."
+          },
+          {
+            "type": "command",
+            "command": "sudo curl -L 'https://dashboard.snapcraft.io/site_media/appmedia/2016/10/icon_12.png' -o /opt/kdenlive/icon.png"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now Create icon file for kdenlive"
+          },
+          {
+            "type": "command",
+            "command": "cd /usr/share/applications"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Create Icon File"
+          },
+          {
+            "type": "command",
+            "command": "sudo touch kdenlive.desktop"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Edit it with you favourite editor i.e [nano, emacs, vim]"
+          },
+          {
+            "type": "command",
+            "command": "sudo vim kdenlive.desktop"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Paste the following into the kdenlive.desktop file"
+      },
+      {
+        "type": "editor",
+        "filename": "/usr/share/applications/kdenlive.desktop",
+        "content": "[Desktop Entry]\nName=Kdenlive\nComment=Non-linear video editor\nExec=/opt/kdenlive/<your-kdenlive-file>.AppImage\nIcon=/opt/kdenlive/icon.png\nType=Application\nCategories=AudioVideo;Video;Editing;\nTerminal=false\nStartupNotify=true"
+      },
+      {
+        "type": "comment",
+        "content": "Save the file, then restart your system."
+      }
+    ]
+  },
+  {
+    "id": "step-24-install-qbittorrent-23",
+    "badge": "Step 24",
+    "title": "Install Qbittorrent",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install qbittorrent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-26-install-yakuake-24",
+    "badge": "Step 26",
+    "title": "Install yakuake",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install yakuake"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-27-configure-konsole-25",
+    "badge": "Step 27",
+    "title": "Configure Konsole.",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Inside Konsole, click the hamburger menu icon"
+          },
+          {
+            "type": "comment",
+            "content": "Go to Settings → Toolbars Shown → disable \"Session Toolbar\""
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Note: After this, Ctrl+F will not open the find menu — it will work normally for terminal keybindings."
+      }
+    ]
+  },
+  {
+    "id": "step-28-install-phpstorm-26",
+    "badge": "Step 28",
+    "title": "Install PHPStorm",
+    "items": [
+      {
+        "type": "comment",
+        "content": "Download the tar.gz file from PhpStorm official site."
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "mv it to /opt"
+          },
+          {
+            "type": "command",
+            "command": "sudo mv ~/Downloads/<phpstorm tar.gz file> /opt/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "change your working directory to /opt"
+          },
+          {
+            "type": "command",
+            "command": "cd /opt"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "extract the phpstorm tar.gz file"
+          },
+          {
+            "type": "command",
+            "command": "sudo tar -xzvf <Phpstorm tar.gz file>"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "remove the tar.gz file of phpstorm"
+          },
+          {
+            "type": "command",
+            "command": "sudo rm <Phpstorm tar.gz file>"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "cd into phpstorm bin directory."
+          },
+          {
+            "type": "command",
+            "command": "cd <Phpstorm directory>/bin"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "run the phpstorm"
+          },
+          {
+            "type": "command",
+            "command": "./phpstorm"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Launch PHPStorm and activate it (trial or license)"
+          },
+          {
+            "type": "comment",
+            "content": "Create a desktop icon from the IDE's Tools menu."
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Optional: Custom VM options (Help → Edit Custom VM Options)"
+      },
+      {
+        "type": "editor",
+        "filename": "PHPStorm Custom VM Options",
+        "content": "-Xmx4096m\n-Dsun.java2d.uiScale.enabled=false\n-Dsun.java2d.opengl=false"
+      }
+    ]
+  },
+  {
+    "id": "step-29-install-scrcpy-27",
+    "badge": "Step 29",
+    "title": "Install scrcpy",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Enable the COPR zeno repository"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf copr enable zeno/scrcpy"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "now install it"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install scrcpy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-30-install-thirdparty-ffmpeg-instead-of-the-free-one-28",
+    "badge": "Step 30",
+    "title": "Install ThirdParty FFmpeg instead of the Free one.",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Enable RPM Fusion Repo"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Swap the free ffmpeg with the full third-party build"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf swap ffmpeg-free ffmpeg --allowerasing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-31-configure-mpv-29",
+    "badge": "Step 31",
+    "title": "Configure MPV",
+    "items": [
+      {
+        "type": "comment",
+        "content": "Create the input.conf file with custom keybindings"
+      },
+      {
+        "type": "command",
+        "command": "mkdir -p ~/.config/mpv && nano ~/.config/mpv/input.conf"
+      },
+      {
+        "type": "editor",
+        "filename": "~/.config/mpv/input.conf",
+        "content": "# mpv keybindings\n## Seek units are in seconds\nh seek 5\ng seek -5\ny seek 30\nb seek -30\n\n# Move video rectangle\nAlt+right add video-pan-x 0.1\nAlt+h add video-pan-x 0.1\nAlt+left add video-pan-x -0.1\nAlt+g add video-pan-x -0.1\nAlt+down add video-pan-x 0.1\nAlt+b add video-pan-x 0.1\nAlt+up add video-pan-x -0.1\nAlt+y add video-pan-x -0.1"
+      },
+      {
+        "type": "comment",
+        "content": "Now create the mpv.conf file (optional — only uncomment if you have GPU issues)"
+      },
+      {
+        "type": "command",
+        "command": "nano ~/.config/mpv/mpv.conf"
+      },
+      {
+        "type": "editor",
+        "filename": "~/.config/mpv/mpv.conf",
+        "content": "# vo=gpu\n# gpu-api=opengl"
+      }
+    ]
+  },
+  {
+    "id": "step-32-install-nodejs-using-nvm-30",
+    "badge": "Step 32",
+    "title": "Install NodeJS using nvm",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "go to nvm js GitHub site"
+          },
+          {
+            "type": "comment",
+            "content": "https://github.com/nvm-sh/nvm"
+          },
+          {
+            "type": "comment",
+            "content": "There you will find install script commands usually 'curl' or 'wget'"
+          },
+          {
+            "type": "comment",
+            "content": "Just pick one and run in your terminal. i.e."
+          }
+        ]
+      },
+      {
+        "type": "command",
+        "command": "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Check your shell rc files to confirm the nvm initialization was appended"
+          },
+          {
+            "type": "comment",
+            "content": "If it was written to ~/.bash_profile instead of ~/.bashrc, move it to"
+          },
+          {
+            "type": "comment",
+            "content": "the bottom of ~/.bashrc for consistency."
+          },
+          {
+            "type": "text",
+            "content": "[Note: The install script usually handles this automatically. Double-checking is recommended.]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-33-install-node-js-31",
+    "badge": "Step 33",
+    "title": "Install Node.JS",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via nvm"
+          },
+          {
+            "type": "command",
+            "command": "nvm install --lts # This install the latest version of node.js"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install a specific version if you want to."
+          },
+          {
+            "type": "command",
+            "command": "nvm install 20"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "to use a specific version"
+          },
+          {
+            "type": "command",
+            "command": "nvm use 20"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "to set a default version"
+          },
+          {
+            "type": "command",
+            "command": "nvm alias default lts/*"
+          },
+          {
+            "type": "comment",
+            "content": "or"
+          },
+          {
+            "type": "command",
+            "command": "nvm alias default 20"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-34-install-sass-http-serve-pm2-nodemon-yarn-32",
+    "badge": "Step 34",
+    "title": "Install SASS, http-serve, pm2, nodemon, yarn",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "enable corepack"
+          },
+          {
+            "type": "command",
+            "command": "corepack enable # This will also enable yarn"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install sass"
+          },
+          {
+            "type": "command",
+            "command": "npm i -g sass"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install pm2"
+          },
+          {
+            "type": "command",
+            "command": "npm i -g pm2"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install nodemon"
+          },
+          {
+            "type": "command",
+            "command": "npm i -g nodemon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-35-install-zoom-client-33",
+    "badge": "Step 35",
+    "title": "Install Zoom Client",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download the Zoom RPM package from the official site"
+          },
+          {
+            "type": "comment",
+            "content": "https://zoom.us/download"
+          },
+          {
+            "type": "comment",
+            "content": "Install the downloaded RPM"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install ./<zoom-rpm-package>.rpm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-36-install-pip-34",
+    "badge": "Step 36",
+    "title": "Install PIP",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install python-pip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-37-install-php-35",
+    "badge": "Step 37",
+    "title": "Install PHP",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "We will install it via PHP Remi Repository"
+          },
+          {
+            "type": "comment",
+            "content": "Enable the repository"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install https://rpms.remirepo.net/fedora/remi-release-$(rpm -E %fedora).rpm"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install dnf plugins"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install dnf-plugins-core"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "list available php versions"
+          },
+          {
+            "type": "command",
+            "command": "dnf module list php"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "reset current php, and install from remi"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf module reset php"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf module enable php:remi-8.2"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now install other php packages"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install php php-cli php-common php-mysqlnd php-pdo php-gd php-mbstring php-xml php-json"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install composer"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install composer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-38-install-phpmyadmin-configure-mysql-36",
+    "badge": "Step 38",
+    "title": "Install PhpMyAdmin & Configure MySQL",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install phpmyadmin"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install phpmyadmin"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Start HTTPd daemon and mariadb daemon"
+          },
+          {
+            "type": "command",
+            "command": "sudo systemctl start httpd"
+          },
+          {
+            "type": "command",
+            "command": "sudo systemctl start mariadb"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "launch mysql"
+          },
+          {
+            "type": "command",
+            "command": "sudo mysql"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Run the following commands in MySQL to set the root password to 'toor'"
+          },
+          {
+            "type": "comment",
+            "content": "You can change the password to your own value."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "command",
+            "command": "ALTER USER 'root'@'localhost' IDENTIFIED BY 'toor';"
+          },
+          {
+            "type": "command",
+            "command": "FLUSH PRIVILEGES;"
+          },
+          {
+            "type": "command",
+            "command": "EXIT;"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Check if mysql works"
+          },
+          {
+            "type": "command",
+            "command": "mysql -u root -p"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Visit phpmyadmin in browser, and also verify it."
+      }
+    ]
+  },
+  {
+    "id": "step-39-install-mongodb-37",
+    "badge": "Step 39",
+    "title": "Install MongoDB",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "For older MongoDB versions, see the Fedora docs:"
+          },
+          {
+            "type": "comment",
+            "content": "https://developer.fedoraproject.org/tech/database/mongodb/about.html"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "To install the latest version (version 8 as of August 2025), follow the official guide:"
+          },
+          {
+            "type": "comment",
+            "content": "https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-red-hat/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "First, create the repository file"
+          },
+          {
+            "type": "command",
+            "command": "sudo touch /etc/yum.repos.d/mongodb-org-8.0.repo"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Edit the file with your favourite editor"
+          },
+          {
+            "type": "command",
+            "command": "sudo nano /etc/yum.repos.d/mongodb-org-8.0.repo"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Create the repo file with the following content"
+      },
+      {
+        "type": "editor",
+        "filename": "/etc/yum.repos.d/mongodb-org-8.0.repo",
+        "content": "[mongodb-org-8.0]\nname=MongoDB Repository\nbaseurl=https://repo.mongodb.org/yum/redhat/9/mongodb-org/8.0/x86_64/\ngpgcheck=1\nenabled=1\ngpgkey=https://pgp.mongodb.com/server-8.0.asc"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now install it"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install mongodb-org"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now to Start Mongodb"
+          },
+          {
+            "type": "command",
+            "command": "sudo systemctl start mongod"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now to Stop Mongodb"
+          },
+          {
+            "type": "command",
+            "command": "sudo systemctl stop mongod"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now install MongoDB Compass GUI"
+          },
+          {
+            "type": "comment",
+            "content": "Go to this site, and download for Linux [Redhat x64 pkg rpm]"
+          },
+          {
+            "type": "comment",
+            "content": "https://www.mongodb.com/try/download/compass"
+          },
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install ./<path to mongodb compass rpm pkg>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-40-install-flutter-38",
+    "badge": "Step 40",
+    "title": "Install Flutter",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download flutter sdk tar.gz file from its official site"
+          },
+          {
+            "type": "comment",
+            "content": "Visit: https://docs.flutter.dev/get-started/install/linux/android"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Move the downloaded file to ~/.sdks/ dir"
+          },
+          {
+            "type": "command",
+            "command": "mv ~/Downloads/<flutter tar file> ~/.sdks/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "extract that file"
+          },
+          {
+            "type": "command",
+            "command": "cd ~/.sdks/"
+          },
+          {
+            "type": "command",
+            "command": "tar -xvf <flutter file path>"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "rm flutter tar file"
+          },
+          {
+            "type": "command",
+            "command": "rm <flutter tar file path>"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Add Flutter SDK to your PATH in ~/.bashrc"
+      },
+      {
+        "type": "command",
+        "command": "nano ~/.bashrc"
+      },
+      {
+        "type": "editor",
+        "filename": "~/.bashrc (append to end)",
+        "content": "export PATH=\"~/.sdks/flutter/bin:$PATH\""
+      },
+      {
+        "type": "comment",
+        "content": "Save and Quit"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now Start a new Terminal and Run Flutter doctor"
+          },
+          {
+            "type": "command",
+            "command": "flutter doctor"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Specify the Android SDK location to Flutter"
+          },
+          {
+            "type": "command",
+            "command": "flutter config --android-sdk ~/.sdks/Android/Sdk"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now Launch Android Studio and install SDK command line tools if not installed."
+          },
+          {
+            "type": "comment",
+            "content": "'Android Studio'"
+          },
+          {
+            "type": "text",
+            "content": "-> 'SDK Manager'"
+          },
+          {
+            "type": "text",
+            "content": "-> 'Sdk Tools'"
+          },
+          {
+            "type": "text",
+            "content": "-> 'Android SDK Command line tools'"
+          },
+          {
+            "type": "text",
+            "content": "-> Install them."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Start a new terminal, then accept android licenses"
+          },
+          {
+            "type": "command",
+            "command": "flutter doctor --android-licenses"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install some dependencies needed for flutter"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install clang cmake ninja-build gtk3-devel"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now check flutter doctor, if all good, let's create a simple project and try it out."
+          },
+          {
+            "type": "command",
+            "command": "mkdir -p ~/FlutterProjects"
+          },
+          {
+            "type": "command",
+            "command": "cd ~/FlutterProjects"
+          },
+          {
+            "type": "command",
+            "command": "flutter create my_first_app"
+          },
+          {
+            "type": "command",
+            "command": "cd my_first_app"
+          },
+          {
+            "type": "comment",
+            "content": "Find installed emulators"
+          },
+          {
+            "type": "command",
+            "command": "flutter emulators"
+          },
+          {
+            "type": "comment",
+            "content": "Start the Emulator"
+          },
+          {
+            "type": "command",
+            "command": "flutter emulators --launch <emulator_id>"
+          },
+          {
+            "type": "comment",
+            "content": "Run you flutter app on that android emulator"
+          },
+          {
+            "type": "command",
+            "command": "flutter run"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-41-configure-your-terminal-font-size-39",
+    "badge": "Step 41",
+    "title": "Configure Your Terminal Font size",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Run Konsole Terminal, [Not Yakuake]"
+          },
+          {
+            "type": "comment",
+            "content": "Right Click inside the terminal"
+          },
+          {
+            "type": "comment",
+            "content": "Select 'Create New Profile'"
+          },
+          {
+            "type": "comment",
+            "content": "Check the box 'Default Profile'"
+          },
+          {
+            "type": "comment",
+            "content": "Click on 'Appearance' at left"
+          },
+          {
+            "type": "comment",
+            "content": "In the bottom section, you will see 'font'"
+          },
+          {
+            "type": "comment",
+            "content": "Click on 'Choose Button'"
+          },
+          {
+            "type": "comment",
+            "content": "Increase the size"
+          },
+          {
+            "type": "comment",
+            "content": "And save to your desired one."
+          },
+          {
+            "type": "comment",
+            "content": "Apply and OK."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now also configure your yakuake profile with this one."
+          },
+          {
+            "type": "comment",
+            "content": "Open Yakuake"
+          },
+          {
+            "type": "comment",
+            "content": "Right click inside it, then select switch Profile"
+          },
+          {
+            "type": "comment",
+            "content": "And select the profile which you created in 'Konsole'"
+          },
+          {
+            "type": "comment",
+            "content": "Now again right click, and select 'Edit current Profile'"
+          },
+          {
+            "type": "comment",
+            "content": "Check the box for 'Default Profile'"
+          },
+          {
+            "type": "comment",
+            "content": "Save, apply and quit"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now add yakuake in autostart applications, so it runs"
+          },
+          {
+            "type": "comment",
+            "content": "everytime."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Press the window button, and search 'Auto Start'"
+          },
+          {
+            "type": "comment",
+            "content": "Click 'Add Application', Find 'yakuake', add and leave."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-42-install-react-native-40",
+    "badge": "Step 42",
+    "title": "Install React Native",
+    "items": [
+      {
+        "type": "comment",
+        "content": "Add Android SDK environment variables to your ~/.bashrc"
+      },
+      {
+        "type": "command",
+        "command": "nano ~/.bashrc"
+      },
+      {
+        "type": "editor",
+        "filename": "~/.bashrc (append to end)",
+        "content": "export ANDROID_HOME=$HOME/Android/Sdk\nexport PATH=$PATH:$ANDROID_HOME/emulator\nexport PATH=$PATH:$ANDROID_HOME/platform-tools"
+      },
+      {
+        "type": "comment",
+        "content": "Save and close the file, then open a new terminal or run: source ~/.bashrc"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Better Option is to read it from the docs of official React Native"
+          },
+          {
+            "type": "comment",
+            "content": "https://reactnative.dev/docs/set-up-your-environment"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Else Try this if it works, as of now it will work, for newer updates, its not"
+          },
+          {
+            "type": "comment",
+            "content": "Guaranteed."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install following components in the Android Studio"
+          },
+          {
+            "type": "comment",
+            "content": "Launch Android Studio"
+          },
+          {
+            "type": "comment",
+            "content": "Open [SDK Manager]"
+          },
+          {
+            "type": "comment",
+            "content": "Click on 'Show Package Details'"
+          },
+          {
+            "type": "comment",
+            "content": "Navigate to Android 15 (Vanilla Ice Cream Section)"
+          },
+          {
+            "type": "comment",
+            "content": "Install from any one of these"
+          },
+          {
+            "type": "text",
+            "content": "Intel x86 Atom_64 System Image [Recommended]"
+          },
+          {
+            "type": "text",
+            "content": "Google APIs Intel x86 Atom System Image"
+          },
+          {
+            "type": "comment",
+            "content": "Open [SDK Tools] Section"
+          },
+          {
+            "type": "comment",
+            "content": "Click on 'Show Package Details'"
+          },
+          {
+            "type": "comment",
+            "content": "Find 'Android SDK Build-Tools'"
+          },
+          {
+            "type": "comment",
+            "content": "Select '35.0.0'"
+          },
+          {
+            "type": "comment",
+            "content": "Click 'Apply' and complete it, then OK."
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Kindly make sure java is installed version 17, else see section 43 (SDKMAN)"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Check if there are any issues in React Native with"
+          },
+          {
+            "type": "command",
+            "command": "npx react-native doctor"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Time to create a new ReactNativeProject and run it."
+          },
+          {
+            "type": "command",
+            "command": "mkdir -p ~/ReactNativeProjects"
+          },
+          {
+            "type": "command",
+            "command": "cd ~/ReactNativeProjects"
+          },
+          {
+            "type": "command",
+            "command": "npx @react-native-community/cli init"
+          },
+          {
+            "type": "command",
+            "command": "cd <Your Project Dir>"
+          },
+          {
+            "type": "comment",
+            "content": "Make sure Any Android Device via ADB connection is connected."
+          },
+          {
+            "type": "comment",
+            "content": "OR"
+          },
+          {
+            "type": "comment",
+            "content": "Any Android Emulator is connected and launched"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "To Launch Emulator you can use following"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "List emulators installed"
+          },
+          {
+            "type": "command",
+            "command": "emulator -list-avds"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now run the emulator which you want"
+          },
+          {
+            "type": "command",
+            "command": "emulator -avd <emulator_id>"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "NOW You need two terminals now. [Ctrl + Shift + 9]"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "In First terminal type"
+          },
+          {
+            "type": "command",
+            "command": "npx react-native start"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "In Second terminal type"
+          },
+          {
+            "type": "command",
+            "command": "npx react-native run-android"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-43-install-sdk-man-41",
+    "badge": "Step 43",
+    "title": "Install SDK Man",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install it via"
+          },
+          {
+            "type": "command",
+            "command": "curl -s \"https://get.sdkman.io\" | bash"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Close your terminal and open a new one."
+      },
+      {
+        "type": "comment",
+        "content": "For Usage guide you can visit this: https://sdkman.io/usage"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now to install your desired java version"
+          },
+          {
+            "type": "comment",
+            "content": "first we will list all available versions."
+          },
+          {
+            "type": "command",
+            "command": "sdk list java | cat"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now here we will be installing a few."
+          },
+          {
+            "type": "command",
+            "command": "sdk install java 21.0.8-tem"
+          },
+          {
+            "type": "command",
+            "command": "sdk install java 17.0.16-tem"
+          },
+          {
+            "type": "command",
+            "command": "sdk install java 11.0.28-tem"
+          },
+          {
+            "type": "command",
+            "command": "sdk install java 8.0.462-tem"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "To set a default one, use this"
+          },
+          {
+            "type": "command",
+            "command": "sdk default java 17.0.16-tem"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-44-install-anaconda-distribution-42",
+    "badge": "Step 44",
+    "title": "Install Anaconda Distribution",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download anaconda latest setup file from its official site"
+          },
+          {
+            "type": "comment",
+            "content": "i.e."
+          },
+          {
+            "type": "comment",
+            "content": "https://repo.anaconda.com/archive/Anaconda3-2025.06-0-Linux-x86_64.sh"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now first of all, we will give execute permission to conda setup."
+          },
+          {
+            "type": "command",
+            "command": "chmod +x ~/Downloads/<anaconda setup file>.sh"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now run that file"
+          },
+          {
+            "type": "command",
+            "command": "~/Downloads/<anaconda setup file>"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "When prompted, set the install location to: ~/.sdks/anaconda3"
+      },
+      {
+        "type": "comment",
+        "content": "Note: When prompted to init conda shell script, type 'yes'"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "After install, Close the terminal,"
+          },
+          {
+            "type": "comment",
+            "content": "Open a new one."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Type following command to disable pre-initialization of"
+          },
+          {
+            "type": "comment",
+            "content": "conda"
+          },
+          {
+            "type": "command",
+            "command": "conda config --set auto_activate_base false"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "To Run Anaconda distro type"
+          },
+          {
+            "type": "command",
+            "command": "conda activate base"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-44-2-install-unrar-43",
+    "badge": "Step 44.2",
+    "title": "Install Unrar",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install unrar"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-45-ruby-on-rails-44",
+    "badge": "Step 45",
+    "title": "RUBY ON RAILS",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Take the install GPG keys command from this, and run it"
+          },
+          {
+            "type": "comment",
+            "content": "https://rvm.io/rvm/install"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install RVM dependencies"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install clang cmake ninja-build gtk3-devel curl gnupg2 gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel openssl-devel make bzip2 autoconf automake libtool bison sqlite-devel git"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install RVM"
+          },
+          {
+            "type": "command",
+            "command": "\\curl -sSL https://get.rvm.io | bash"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Remove any RVM config that was auto-added to ~/.bashrc, ~/.bash_profile, ~/.profile"
+      },
+      {
+        "type": "command",
+        "command": "nano ~/.bashrc"
+      },
+      {
+        "type": "comment",
+        "content": "Then manually add the following to the end of your ~/.bashrc"
+      },
+      {
+        "type": "editor",
+        "filename": "~/.bashrc (append to end)",
+        "content": "# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.\nexport PATH=\"$PATH:$HOME/.rvm/bin\"\n# User specific environment and startup programs\n[[ -s \"$HOME/.rvm/scripts/rvm\" ]] && source \"$HOME/.rvm/scripts/rvm\" # Load RVM into a shell session *as a function*"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Close Current Terminal & In new terminal Check RVM"
+          },
+          {
+            "type": "command",
+            "command": "rvm -v"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now list known Ruby versions"
+          },
+          {
+            "type": "command",
+            "command": "rvm list known"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "To install a ruby version"
+          },
+          {
+            "type": "command",
+            "command": "rvm install 3.4.5 --default"
+          },
+          {
+            "type": "command",
+            "command": "rvm use 3.4.5"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now install bundler"
+          },
+          {
+            "type": "command",
+            "command": "gem install bundler"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now install rails"
+          },
+          {
+            "type": "command",
+            "command": "gem install rails"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now Create a new RubyOnRails project"
+          },
+          {
+            "type": "command",
+            "command": "mkdir -p ~/RubyOnRailsProjects"
+          },
+          {
+            "type": "command",
+            "command": "cd ~/RubyOnRailsProjects"
+          },
+          {
+            "type": "command",
+            "command": "rails new myapp"
+          },
+          {
+            "type": "command",
+            "command": "cd myapp"
+          },
+          {
+            "type": "command",
+            "command": "bin/rails server"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Now Check in chrome"
+          },
+          {
+            "type": "command",
+            "command": "google-chrome localhost:3000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-45-1-install-virtualbox-45",
+    "badge": "Step 45.1",
+    "title": "Install VirtualBox",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Enable RPM Fusion REPOS"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install -y \\"
+          },
+          {
+            "type": "text",
+            "content": "https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \\"
+          },
+          {
+            "type": "text",
+            "content": "https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install VirtualBox Dependencies"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install -y gcc make perl kernel-devel-$(uname -r) kernel-headers elfutils-libelf-devel dkms"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install VirtualBox"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install VirtualBox"
+          },
+          {
+            "type": "command",
+            "command": "sudo akmods"
+          },
+          {
+            "type": "command",
+            "command": "sudo systemctl restart vboxdrv"
+          },
+          {
+            "type": "command",
+            "command": "sudo lsmod | grep -i vbox"
+          },
+          {
+            "type": "command",
+            "command": "sudo usermod -aG vboxusers $USER"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Reboot the system to load the kernel module"
+      }
+    ]
+  },
+  {
+    "id": "step-46-rust-46",
+    "badge": "Step 46",
+    "title": "Rust",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install it via command"
+          },
+          {
+            "type": "command",
+            "command": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Close current terminal & In new terminal"
+          },
+          {
+            "type": "comment",
+            "content": "Now create a new Rust Project"
+          },
+          {
+            "type": "command",
+            "command": "mkdir -p ~/RustProjects"
+          },
+          {
+            "type": "command",
+            "command": "cd ~/RustProjects && cargo new hello-rust"
+          },
+          {
+            "type": "command",
+            "command": "cd hello-rust"
+          },
+          {
+            "type": "command",
+            "command": "cargo run"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-47-go-lang-47",
+    "badge": "Step 47",
+    "title": "Go Lang",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install dependencies"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install curl git make gcc glibc-devel bison"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install GVM (Go Version Manager)"
+          },
+          {
+            "type": "command",
+            "command": "bash < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/binscripts/gvm-installer)"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "Close current Terminal & Open New terminal"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install Go 1.4 version"
+          },
+          {
+            "type": "command",
+            "command": "gvm install go1.25.0"
+          },
+          {
+            "type": "command",
+            "command": "gvm use go1.25.0 --default"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Check Go Version"
+          },
+          {
+            "type": "command",
+            "command": "go --version"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "content": "[PENDING]"
+      }
+    ]
+  },
+  {
+    "id": "step-48-blender-48",
+    "badge": "Step 48",
+    "title": "Blender",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install blender"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-49-qt-studio-49",
+    "badge": "Step 49",
+    "title": "QT Studio",
+    "items": [
+      {
+        "type": "text",
+        "content": "[PENDING]"
+      }
+    ]
+  },
+  {
+    "id": "step-50-install-glmark2-50",
+    "badge": "Step 50",
+    "title": "Install glmark2",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install glmark2"
+          }
+        ]
+      },
+      {
+        "type": "comment",
+        "content": "This will push your GPU via various rendering scenes — a good Wayland/Kwin/i915 stability test."
+      }
+    ]
+  },
+  {
+    "id": "step-51-install-stress-and-stress-ng-51",
+    "badge": "Step 51",
+    "title": "Install stress and stress-ng",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install stress stress-ng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-52-install-blisk-browser-52",
+    "badge": "Step 52",
+    "title": "Install Blisk Browser",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download RPM based pkg from its official site,"
+          },
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install ~/Downloads/<blisk rpm file name>"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Remove the repo file that Blisk added automatically"
+          },
+          {
+            "type": "command",
+            "command": "sudo rm /etc/yum.repos.d/blisk-browser.repo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-53-install-xclip-53",
+    "badge": "Step 53",
+    "title": "Install Xclip",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install xclip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-54-install-aria2-54",
+    "badge": "Step 54",
+    "title": "Install aria2",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install aria2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-55-install-retroarch-55",
+    "badge": "Step 55",
+    "title": "Install Retroarch",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Download the RetroArch AppImage from the official site"
+          },
+          {
+            "type": "comment",
+            "content": "https://www.retroarch.com/"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Make it executable and run"
+          },
+          {
+            "type": "command",
+            "command": "chmod +x ~/Downloads/RetroArch*.AppImage"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "content": "[PENDING — detailed setup guide to be added]"
+      }
+    ]
+  },
+  {
+    "id": "step-56-install-wireguard-tools-56",
+    "badge": "Step 56",
+    "title": "Install Wireguard tools",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "install via command"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install wireguard-tools"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Obtain free WireGuard configs from"
+          },
+          {
+            "type": "comment",
+            "content": "https://www.vpnjantit.com/free-wireguard-server-status"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Place the .conf files in /etc/wireguard/"
+          },
+          {
+            "type": "comment",
+            "content": "Usage:"
+          },
+          {
+            "type": "command",
+            "command": "sudo wg-quick up <config-name>"
+          },
+          {
+            "type": "command",
+            "command": "sudo wg-quick down <config-name>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mislenious-configurations-or-bug-fixes-57",
+    "badge": "Note",
+    "title": "Miscellaneous Configurations & Bug Fixes",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "text",
+            "content": "HP EliteBook 840 G5 (i7 8th gen) with updated BIOS has a severe"
+          },
+          {
+            "type": "text",
+            "content": "freezing bug. To fix it, disable Panel Self Refresh on the Intel GPU."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Edit the GRUB configuration file"
+          },
+          {
+            "type": "command",
+            "command": "sudo vim /etc/default/grub"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Find this line"
+          },
+          {
+            "type": "command",
+            "command": "GRUB_CMDLINE_LINUX=\"rhgb quiet\""
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Replace it with"
+          },
+          {
+            "type": "command",
+            "command": "GRUB_CMDLINE_LINUX=\"rhgb quiet i915.enable_psr=0 i915.enable_dc=0 i915.enable_guc=0\""
+          },
+          {
+            "type": "comment",
+            "content": "This disables Panel Self Refresh in the Intel driver, which often fixes freezes on Kaby Lake GPUs under Wayland."
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Regenerate the GRUB config"
+          },
+          {
+            "type": "command",
+            "command": "sudo grub2-mkconfig -o /boot/grub2/grub.cfg"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Reboot"
+          },
+          {
+            "type": "command",
+            "command": "sudo reboot"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Verify the change was applied"
+          },
+          {
+            "type": "command",
+            "command": "cat /proc/cmdline"
+          },
+          {
+            "type": "comment",
+            "content": "You should see `i915.enable_psr=0` in the output."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "increase-inotify-watchers-limit-58",
+    "badge": "Note",
+    "title": "Increase iNotify Watchers limit",
+    "items": [
+      {
+        "type": "comment",
+        "content": "Create the sysctl config file with the following content"
+      },
+      {
+        "type": "editor",
+        "filename": "/etc/sysctl.d/99-inotify.conf",
+        "content": "fs.inotify.max_user_watches=524288\nfs.inotify.max_user_instances=1024"
+      },
+      {
+        "type": "comment",
+        "content": "Save and quit the editor"
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Apply the changes immediately"
+          },
+          {
+            "type": "command",
+            "command": "sudo sysctl --system"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kernel-fixes-on-older-laptops-such-as-dell-precision-m4500-59",
+    "badge": "Note",
+    "title": "Kernel Fixes on Older Laptops Such as [ Dell Precision m4500 ]",
+    "items": [
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Enable the Fedora kernel-vanilla repo"
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf copr enable @kernel-vanilla/stable"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Search available kernel packages in this repo"
+          },
+          {
+            "type": "command",
+            "command": "dnf list available kernel\\* --repo=copr:copr.fedorainfracloud.org:group_kernel-vanilla:stable"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Install your specific one i.e."
+          },
+          {
+            "type": "command",
+            "command": "sudo dnf install kernel-vanilla-6.11.2-100.fc40.x86_64"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Verify it installed"
+          },
+          {
+            "type": "command",
+            "command": "rpm -q kernel | grep vanilla"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Find its boot path"
+          },
+          {
+            "type": "command",
+            "command": "sudo grubby --info=ALL | grep kernel"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "items": [
+          {
+            "type": "comment",
+            "content": "Set as default"
+          },
+          {
+            "type": "command",
+            "command": "sudo grubby --set-default /boot/vmlinuz-6.11.2-100.fc40.x86_64+vanilla"
+          }
+        ]
+      }
+    ]
+  }
+]

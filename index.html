@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fedora After Install — A Hands-on Cheat Sheet</title>
+    <meta name="description" content="A beautifully organized Fedora post-install playbook: DNF tuning, X11, dev tools, databases, languages, and fixes." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: dark; }
+      html, body { font-family: "Inter", system-ui, sans-serif; }
+      code, pre, .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      body {
+        background:
+          radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,0.18), transparent 60%),
+          radial-gradient(900px 500px at 110% 10%, rgba(99,102,241,0.15), transparent 60%),
+          radial-gradient(800px 400px at 50% 120%, rgba(14,165,233,0.12), transparent 60%),
+          #050816;
+        color: #e2e8f0;
+      }
+      .glass { background: rgba(15,23,42,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+      .nav-link.active { background: rgba(56,189,248,0.12); color: white; }
+      .nav-link.active span:first-child { color: rgb(56,189,248); }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.15); border-radius: 8px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.3); }
+      .grid-fade { mask-image: linear-gradient(to bottom, black 60%, transparent); }
+      .hero-grid {
+        background-image: linear-gradient(rgba(148,163,184,0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148,163,184,0.07) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .editor-card {
+        border: 1px solid rgba(255,255,255,0.08); border-radius: 0.75rem;
+        overflow: hidden; background: #0b1020; margin: 0.75rem 0;
+      }
+      .editor-tabbar {
+        display: flex; align-items: center; gap: 0.5rem;
+        padding: 0.5rem 0.75rem; background: rgba(15,23,42,0.7);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .editor-dots { display: flex; gap: 0.35rem; flex-shrink: 0; }
+      .editor-dot { width: 10px; height: 10px; border-radius: 50%; }
+      .editor-dot-red { background: #ff5f56; }
+      .editor-dot-yellow { background: #ffbd2e; }
+      .editor-dot-green { background: #27c93f; }
+      .editor-filename {
+        font-size: 0.7rem; color: rgba(148,163,184,0.75);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .editor-body pre { margin: 0 !important; border: 0 !important; border-radius: 0 !important; padding: 1rem !important; background: transparent !important; }
+      .editor-body .copy-btn { top: 0.5rem; right: 0.5rem; }
+      .editor-body pre code { color: #e2e8f0; }
+      .editor-body .kw { color: #c792ea; }
+      .editor-body .str { color: #c3e88d; }
+      .editor-body .cm { color: #546e7a; font-style: italic; }
+      .editor-body .fn { color: #82aaff; }
+      .editor-body .num { color: #f78c6c; }
+      .editor-chip-group { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+      .editor-chip {
+        padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.7rem;
+        font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 600;
+        cursor: pointer; border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.04); color: rgba(148,163,184,0.7);
+        transition: all 0.15s; text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .editor-chip:hover { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+      .editor-chip.active { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.3); color: #38bdf8; }
+      .cmd-line .editor-name { color: #f472b6; font-weight: 600; }
+      .callout {
+        display: flex; font-size: 0.8rem; line-height: 1.5;
+        border: 1px solid rgba(255,255,255,0.06); background: rgba(15,23,42,0.35);
+      }
+      .callout-icon-box {
+        flex-shrink: 0; width: 100px; height: 100px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 2.5rem; border-right: 1px solid rgba(255,255,255,0.06);
+      }
+      .callout-text { flex: 1; padding: 0.75rem 1rem; display: flex; align-items: center; }
+      .callout-info { border-color: rgba(14,165,233,0.15); }
+      .callout-info .callout-icon-box { background: rgba(14,165,233,0.08); }
+      .callout-info .callout-text { color: #94a3b8; }
+      .callout code { color: #f472b6; font-size: 0.75rem; }
+      .callout-inline {
+        display: flex; align-items: flex-start; gap: 0.5rem;
+        padding: 0.5rem 0.75rem; font-size: 0.8rem; line-height: 1.45;
+        border-radius: 0.5rem; border-left: 3px solid;
+      }
+      .callout-inline .callout-icon { flex-shrink: 0; margin-top: 1px; font-size: 0.85rem; }
+      .callout-success { background: rgba(34,197,94,0.08); border-color: #22c55e; color: #bbf7d0; }
+      .callout-success .callout-icon { color: #4ade80; }
+      .callout-warning { background: rgba(250,204,21,0.08); border-color: #eab308; color: #fef08a; }
+      .callout-warning .callout-icon { color: #facc15; }
+      .callout-danger { background: rgba(239,68,68,0.08); border-color: #ef4444; color: #fecaca; }
+      .callout-danger .callout-icon { color: #f87171; }
+      .callout-tip { background: rgba(139,92,246,0.08); border-color: #8b5cf6; color: #ddd6fe; }
+      .callout-tip .callout-icon { color: #a78bfa; }
+      .prose-fedora > .step-group { margin-top: 0; margin-bottom: 1.25rem; }
+      .prose-fedora > .step-group:last-child { margin-bottom: 0; }
+      .step-group .cmd-line, .step-group .editor-card { margin-top: 0.5rem; }
+      .media-video iframe, .media-video video { border-radius: 0.5rem; }
+      .media-video { margin: 0.75rem 0; }
+      .prose-fedora figure img { margin: 0; }
+      .prose-fedora figure { margin: 0.5rem 0; }
+      .prose-fedora .grid figure { margin: 0; }
+    </style>
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-40 glass border-b border-white/5">
+      <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
+        <a href="#top" class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/30">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-white" fill="currentColor">
+              <path d="M12 2a10 10 0 1 0 10 10h-10V2z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-sm font-bold text-white">Fedora Playbook</div>
+            <div class="text-[11px] text-slate-400">After-install cheat sheet</div>
+          </div>
+        </a>
+        <div class="ml-auto flex flex-1 items-center justify-end gap-3">
+          <div class="relative w-full max-w-xs">
+            <input
+              id="search"
+              type="text"
+              placeholder="Search steps…  (press /)"
+              class="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-500/50 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+            <kbd class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400 sm:block">/</kbd>
+          </div>
+          <a href="/admin.html" class="hidden sm:inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white hover:bg-white/10 transition">&#x2699; Admin</a>
+          <a href="#top" id="menu-toggle" class="rounded-lg border border-white/10 bg-white/5 p-2 lg:hidden" aria-label="Menu">
+            <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="relative overflow-hidden border-b border-white/5">
+      <div class="hero-grid absolute inset-0 grid-fade opacity-60"></div>
+      <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+        <div class="max-w-3xl">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-sky-500"></span>
+            </span>
+            Personal notes · battle-tested
+          </div>
+          <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
+            Everything I do
+            <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">after a fresh Fedora install.</span>
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            A living playbook of 60 steps — from speeding up DNF to setting up databases, languages, IDEs and the small fixes that keep the machine sane. Copy a command, read a section, ship faster on your next reinstall.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#fedora-after-install-process-0" id="start-btn" class="rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:shadow-sky-500/50">Start from Step 1 →</a>
+            <a href="#sections" class="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Browse all steps</a>
+          </div>
+          <div class="mt-10 grid grid-cols-3 gap-4 sm:max-w-md">
+            <div class="rounded-xl border border-white/5 bg-white/5 p-4">
+              <div id="step-count" class="text-2xl font-bold text-white">60</div>
+              <div class="text-xs text-slate-400">Sections</div>
+            </div>
+            <div class="rounded-xl border border-white/5 bg-white/5 p-4">
+              <div class="text-2xl font-bold text-white">DNF</div>
+              <div class="text-xs text-slate-400">First-class</div>
+            </div>
+            <div class="rounded-xl border border-white/5 bg-white/5 p-4">
+              <div class="text-2xl font-bold text-white">KDE</div>
+              <div class="text-xs text-slate-400">Plasma · X11</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main layout -->
+    <div id="sections" class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[260px_1fr]">
+      <!-- Sidebar -->
+      <aside class="lg:sticky lg:top-20 lg:h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
+        <div class="glass rounded-2xl border border-white/5 p-3">
+          <div class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Index</div>
+          <div class="mb-3 px-2">
+            <div class="mb-1 text-[10px] font-medium uppercase tracking-wider text-slate-600">Editor</div>
+            <div class="editor-chip-group" id="editor-chips">
+              <span class="editor-chip active" data-editor="nano">nano</span>
+              <span class="editor-chip" data-editor="vi">vi</span>
+              <span class="editor-chip" data-editor="vim">vim</span>
+            </div>
+          </div>
+          <nav id="nav" class="flex flex-col gap-0.5">
+            <!-- populated by StepsNest.render() -->
+          </nav>
+          <div id="no-results" class="hidden px-3 py-4 text-xs text-slate-500">No steps match your search.</div>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <main class="min-w-0">
+        <div class="glass rounded-2xl border border-white/5 px-5 py-2 sm:px-8">
+          <div id="steps-content">
+            <!-- populated by StepsNest.render() -->
+          </div>
+          <footer class="mt-10 flex flex-col items-center gap-2 py-8 text-center text-sm text-slate-500">
+            <div>Crafted from personal Fedora notes — kept here for the next reinstall.</div>
+            <div class="text-xs">Commands are suggestions; always read before you sudo.</div>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-emerald-500 px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg shadow-emerald-500/40 transition">Copied!</div>
+
+    <!-- Scripts -->
+    <script src="step-nest.js"></script>
+    <script src="steps-data.js"></script>
+    <script>
+      // =============================================================
+      // 1. Load existing steps from JSON data
+      // =============================================================
+      const nest = new StepsNest("#steps-content");
+      nest.loadFromJSON(STEPS_DATA);
+
+      // =============================================================
+      // 2. Add new steps using the builder pattern (example)
+      //    StepBuilder()
+      //      .withId("my-step")
+      //      .withBadge("Step")
+      //      .withTitle("My Custom Step")
+      //      .text("Do this thing")
+      //      .command("echo hello")
+      //      .build()
+      //      .pushTo(nest);
+      // =============================================================
+
+      // =============================================================
+      // 3. Render everything
+      // =============================================================
+      nest.render();
+    </script>
+  </body>
+</html>

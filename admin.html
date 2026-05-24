@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StepBuilder — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    html, body { font-family: "Inter", system-ui, sans-serif; background: #050816; color: #e2e8f0; }
+    code, pre, .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.15); border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.3); }
+    .glass { background: rgba(15,23,42,0.55); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.05); }
+    .step-list-item { transition: background 0.15s, border-color 0.15s; }
+    .step-list-item:hover { background: rgba(56,189,248,0.06); }
+    .step-list-item.active { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.3); }
+    .item-card { border: 1px solid rgba(255,255,255,0.06); background: rgba(15,23,42,0.3); border-radius: 0.5rem; transition: border-color 0.15s; }
+    .item-card:hover { border-color: rgba(255,255,255,0.12); }
+    .item-card.dragging { opacity: 0.5; border-color: rgba(56,189,248,0.5); }
+    .item-card.drag-over { border-color: rgba(56,189,248,0.6); border-style: dashed; }
+    textarea, input, select { background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 0.5rem; padding: 0.5rem 0.75rem; color: #e2e8f0; font-size: 0.875rem; width: 100%; outline: none; }
+    textarea:focus, input:focus, select:focus { border-color: rgba(56,189,248,0.5); box-shadow: 0 0 0 2px rgba(56,189,248,0.15); }
+    textarea { resize: vertical; min-height: 3rem; font-family: inherit; }
+    textarea.code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.8rem; }
+    label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; display: block; margin-bottom: 0.25rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: white; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(56,189,248,0.4); }
+    .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: #94a3b8; border: 1px solid rgba(255,255,255,0.06); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+    .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.7rem; }
+    .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 50; border-radius: 999px; padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 500; opacity: 0; transition: opacity 0.3s, transform 0.3s; pointer-events: none; }
+    .badge { display: inline-flex; align-items: center; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-step { background: rgba(56,189,248,0.15); color: #38bdf8; }
+    .badge-note { background: rgba(250,204,21,0.12); color: #facc15; }
+    .drag-handle { cursor: grab; color: #475569; }
+    .drag-handle:active { cursor: grabbing; }
+    .empty-state { text-align: center; padding: 3rem 1rem; color: #475569; }
+    .empty-state svg { margin: 0 auto 0.75rem; }
+    .type-badge { font-size: 0.6rem; padding: 0.1rem 0.4rem; border-radius: 0.25rem; background: rgba(255,255,255,0.06); color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .gallery-image-row { display: flex; gap: 0.5rem; align-items: center; }
+    .gallery-image-row input { flex: 1; }
+    .image-preview { max-width: 80px; max-height: 60px; border-radius: 0.25rem; object-fit: cover; border: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+  <!-- Toast -->
+  <div id="toast" class="toast bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">Saved</div>
+
+  <!-- Top bar -->
+  <header class="sticky top-0 z-40 glass">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600">
+        <svg viewBox="0 0 24 24" class="h-4 w-4 text-white" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10h-10V2z"/></svg>
+      </div>
+      <div class="text-sm font-bold text-white">StepBuilder</div>
+      <span class="text-xs text-slate-500">Admin Panel</span>
+      <div class="ml-auto flex items-center gap-2">
+        <span id="step-counter" class="text-xs text-slate-500 mr-2">0 steps</span>
+        <button class="btn btn-ghost btn-sm" onclick="reloadFromFile()">Reload</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportData()">Export JS</button>
+        <button class="btn btn-primary btn-sm" onclick="saveAll()">Save</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <div class="mx-auto flex max-w-7xl gap-4 px-4 py-4" style="height: calc(100vh - 52px);">
+    <!-- Sidebar: step list -->
+    <aside class="glass w-72 shrink-0 rounded-xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-3 py-2 border-b border-white/5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Steps</span>
+        <button class="btn btn-primary btn-sm" onclick="addStep()">+ New</button>
+      </div>
+      <div id="step-list" class="flex-1 overflow-y-auto p-2 space-y-1">
+        <!-- populated by JS -->
+      </div>
+    </aside>
+
+    <!-- Main: step editor -->
+    <main class="flex-1 min-w-0">
+      <div id="editor-panel" class="glass rounded-xl h-full overflow-y-auto p-5">
+        <!-- populated by JS -->
+      </div>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
